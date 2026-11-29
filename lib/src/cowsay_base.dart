@@ -11,8 +11,11 @@ class Cowsay {
   ///     Default: FigureType.cow
   /// int [rowLength] is max text row length, if message is too large is automatically split in multiple lines with this max length
   ///     Default: 80 chars
-  Cowsay(String message,
-      {FigureType figure = FigureType.cow, int rowLength = 80}) {
+  Cowsay(
+    String message, {
+    FigureType figure = FigureType.cow,
+    int rowLength = 80,
+  }) {
     // ignore: avoid_print
     print(_generateOutput(message, figure, rowLength));
   }
@@ -25,12 +28,17 @@ class Cowsay {
   ///     Default: FigureType.cow
   /// int [rowLength] is max text row length, if message is too large is automatically split in multiple lines with this max length
   ///     Default: 80 chars
-  static String getString(String message,
-          {FigureType figure = FigureType.cow, int rowLength = 80}) =>
-      _generateOutput(message, figure, rowLength);
+  static String getString(
+    String message, {
+    FigureType figure = FigureType.cow,
+    int rowLength = 80,
+  }) => _generateOutput(message, figure, rowLength);
 
   static String _generateOutput(
-      String message, FigureType figure, int rowLength) {
+    String message,
+    FigureType figure,
+    int rowLength,
+  ) {
     List<String> outLines = [];
     List<String> messageLines = _formatMessage(message, rowLength);
     List<String> orderedMessageLines = List.from(messageLines);

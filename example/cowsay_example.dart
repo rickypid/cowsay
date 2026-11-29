@@ -8,10 +8,16 @@ const String loremIpsum =
 void main() {
   Cowsay(helloWord); //Print in terminal
   final String outString = Cowsay.getString(helloWord); //Return message string
-  final String outStringLimited = Cowsay.getString(helloWord,
-      rowLength: 40); //Return message string, with limited message row length
-  final String outStringLimitedFlutter = Cowsay.getString(helloWord,
-      rowLength: 40,
-      figure: FigureType
-          .flutter); //Return message string, with limited message row length and different figure
+  final String outStringLimited = Cowsay.getString(
+    helloWord,
+    rowLength: 40,
+  ); //Return message string, with limited message row length
+  final String outStringLimitedFlutter = Cowsay.getString(
+    helloWord,
+    rowLength: 40,
+    figure: FigureType.flutter,
+  ); //Return message string, with limited message row length and different figure
+  print(outString);
+  print(outStringLimited);
+  print(outStringLimitedFlutter);
 }
