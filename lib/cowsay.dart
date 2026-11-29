@@ -1,3 +1,3 @@
-library cowsay;
+library;
 
 export 'src/cowsay_base.dart';
