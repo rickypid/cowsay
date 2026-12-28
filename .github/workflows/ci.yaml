@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze and tests (Dart ${{ matrix.sdk }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Minimum declared in pubspec.yaml (sdk ^3.11.0) and latest stable.
+        sdk: ['3.11.0', 'stable']
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+
+      - name: Install dependencies
+        run: dart pub get
+
+      # Formatting output can differ between Dart versions: checked on the
+      # latest stable only.
+      - name: Check formatting
+        if: matrix.sdk == 'stable'
+        run: dart format . --set-exit-if-changed
+
+      - name: Analyze
+        run: dart analyze
+
+      - name: Tests
+        run: dart test
+
+      # The 10 points of the example/screenshots check are only granted on
+      # pub.dev: any other lost point fails the job.
+      - name: pub.dev score (pana)
+        if: matrix.sdk == 'stable'
+        run: |
+          dart pub global activate pana
+          pana --no-warning --exit-code-threshold 10 .
