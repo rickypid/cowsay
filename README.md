@@ -7,6 +7,7 @@
 
 [![Package Issue](https://img.shields.io/github/issues/rickypid/cowsay)](https://github.com/rickypid/cowsay/issues)
 ![Package License](https://img.shields.io/github/license/rickypid/cowsay)
+[![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-ff5e5b?logo=kofi&logoColor=white)](https://ko-fi.com/insideappsrl)
 
 
 Simple library to print message in cow balloon, it is possible change figure and max line text length.

@@ -3,6 +3,8 @@ description: Simple library to print message in cow balloon, it is possible chan
 version: 1.2.0
 
 repository: https://github.com/rickypid/cowsay
+funding:
+  - https://ko-fi.com/insideappsrl
 
 environment:
   sdk: ^3.11.0
